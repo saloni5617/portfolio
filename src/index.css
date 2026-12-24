@@ -1,115 +1,70 @@
-/* Reset / Global styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  --purple: #8955ed;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0d19;
+  --nav-bg: rgba(12, 13, 25, .94);
+  --section-bg: #111222;
+  --card: #17182b;
+  --text: #f5f3ff;
+  --muted: #a6a5b9;
+  --border: #292940;
+}
+
+[data-theme="light"] {
+  --bg: #faf9ff;
+  --nav-bg: rgba(250, 249, 255, .94);
+  --section-bg: #f0edfa;
+  --card: #ffffff;
+  --text: #201b32;
+  --muted: #69657b;
+  --border: #e4dff0;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+  min-width: 320px;
 }
 
-/* Navbar */
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 60px;
-  background: #0f172a; /* dark background */
+a {
+  text-decoration: none;
 }
 
-.logo {
-  color: white;
-  font-size: 35px;
-  font-weight: bold;
+button, input, textarea {
+  font-family: inherit;
 }
 
-nav ul {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-nav ul li {
-  color: white;
-  cursor: pointer;
-}
-
-/* Hero section */
-.hero {
-  min-height: 90vh;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 50px;
-  background: #f8f9ff; 
-}
-
-/* Left side text */
-.hero-text {
-  width: 50%;
-}
-
-.hero-text h3 {
-  color: #6c63ff;
-  margin-bottom: 30px;
-}
-
-.hero-text h1 {
-  font-size: 60px;
-  margin-bottom: 10px;
-  color: #111;
-}
-
-.hero-text span {
-  color: #6c63ff;
-}
-
-.hero-text h2 {
-  color: #444;
-  margin-bottom: 20px;
-}
-
-.hero-text p {
-  font-size: 18px;
-  line-height: 30px;
-  color: #666;
-  margin-bottom: 25px;
-}
-
-/* Buttons */
-.btns {
-  display: flex;
-  gap: 15px;
-}
-
-.hire-btn {
-  padding: 12px 30px;
+button {
   border: none;
-  border-radius: 10px;
-  background: #6c63ff;
+}
+
+::selection {
+  background: #8955ed;
   color: white;
-  cursor: pointer;
-  font-weight: bold;
 }
 
-.cv-btn {
-  padding: 12px 30px;
-  border: 2px solid #6c63ff;
-  border-radius: 10px;
-  background: white;
-  color: #6c63ff;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-/* Right side image */
-.hero-image img {
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 8px solid #6c63ff;
+.app {
+  min-height: 100vh;
+  overflow: hidden;
 }
